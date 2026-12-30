@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP정보관리사 회계 1급 - 최신 기출유형 모의문제</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #2e86de;
+    --correct: #10ac84;
+    --wrong: #ee5253;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #2c3e50;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2e86de 100%);
+    color: #fff;
+    padding: 40px 20px 30px;
+    text-align: center;
+  }
+  header h1 { font-size: 2rem; margin-bottom: 8px; }
+  header p { opacity: 0.92; font-size: 1.05rem; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin: 4px;
+    font-size: 0.9rem;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  .info-card {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    padding: 24px;
+    margin-top: 24px;
+  }
+  .info-card h2 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+    margin-bottom: 14px;
+  }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .info-item {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .info-item strong { display: block; color: var(--accent); font-size: 1.15rem; }
+  .info-item span { font-size: 0.88rem; color: #555; }
+  .score-bar {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .score-bar .score-text { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn.outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .btn.gray { background: #8395a7; }
+  .question-card {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    padding: 24px;
+    margin-top: 20px;
+  }
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-num {
+    background: var(--primary);
+    color: #fff;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .q-subject {
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: #eaf3fd;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+  .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    border: 2px solid #dfe6e9;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: 0.15s;
+    font-size: 0.98rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .option:hover { border-color: var(--accent); background: #f0f7ff; }
+  .option .label { font-weight: 700; color: var(--accent); flex-shrink: 0; }
+  .option.selected { border-color: var(--accent); background: #eaf3fd; }
+  .option.correct { border-color: var(--correct); background: #e6fff7; }
+  .option.wrong { border-color: var(--wrong); background: #ffecec; }
+  .explanation {
+    margin-top: 16px;
+    background: #fef9e7;
+    border-left: 4px solid #f1c40f;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .explanation strong { color: #b7950b; }
+  .footer-note {
+    margin-top: 30px;
+    background: #eaf3fd;
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.4rem; }
+    .q-text { font-size: 0.98rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>ERP정보관리사 회계 1급</h1>
+  <p>최신 기출유형 모의문제 풀이</p>
+  <div style="margin-top:14px;">
+    <span class="badge">재무회계</span>
+    <span class="badge">원가관리회계</span>
+    <span class="badge">세무회계</span>
+    <span class="badge">ERP 회계모듈</span>
+  </div>
+</header>
+
+<div class="score-bar">
+  <div class="score-text">📊 점수: <span id="scoreDisplay">0</span> / <span id="totalDisplay">0</span></div>
+  <div>
+    <button class="btn outline" onclick="resetAll()">🔄 초기화</button>
+    <button class="btn" onclick="showAllAnswers()">✅ 정답 전체 보기</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="info-card">
+    <h2>시험 안내</h2>
+    <div class="info-grid">
+      <div class="info-item"><strong>합격 기준</strong><span>100점 만점 70점 이상</span></div>
+      <div class="info-item"><strong>문항 수</strong><span>객관식 40문항 내외</span></div>
+      <div class="info-item"><strong>시험 시간</strong><span>60분</span></div>
+      <div class="info-item"><strong>출제 범위</strong><span>재무·원가·세무·ERP</span></div>
+    </div>
+    <p style="margin-top:14px; font-size:0.9rem; color:#666;">
+      ※ 본 페이지는 최근 시험 출제 경향을 반영하여 제작된 <b>모의문제</b>입니다. 실제 기출문제와 일부 차이가 있을 수 있습니다.
+    </p>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="footer-note">
+    <strong>📌 핵심 출제 포인트</strong><br>
+    · 재무회계: 재고자산 평가, 유형자산 감가상각, 대손충당금, 사채 발행차금<br>
+    · 원가관리회계: 개별원가계산, 종합원가계산(평균법·선입선출법), CVP 분석, 표준원가 차이<br>
+    · 세무회계: 부가가치세 과세표준, 법인세 일시상각충당금, 세무조정<br>
+    · ERP 회계모듈: 전표 처리 프로세스, 결산 절차, 자금/채권/채무 관리 흐름
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    subject: "재무회계",
+    text: "다음 중 재무상태표의 요소가 아닌 것은?",
+    options: ["자산", "부채", "수익", "자본"],
+    answer: 2,
+    explanation: "재무상태표는 자산·부채·자본으로 구성된다. <b>수익</b>은 손익계산서(포괄손익계산서)의 요소이다."
+  },
+  {
+    subject: "재무회계",
+    text: "재고자산을 계속기록법으로 기록할 때, 선입선출법(FIFO)을 적용하면 물가상승기에 기말재고자산 금액은 어떻게 되는가?",
+    options: ["이동평균법보다 작게 평가된다", "후입선출법보다 크게 평가된다", "항상 실제 시가와 동일하다", "매출원가가 가장 크게 계상된다"],
+    answer: 1,
+    explanation: "물가상승기에 선입선출법은 먼저 매입한 저가 재고를 먼저 매출원가로 처리하므로 <b>기말재고는 최근 고가 재고로 크게 평가</b>된다. 반면 매출원가는 작게, 순이익은 크게 나타난다."
+  },
+  {
+    subject: "재무회계",
+    text: "정률법으로 감가상각할 때 취득원가 10,000,000원, 잔존가치 1,000,000원, 내용연수 5년, 정률 0.4인 유형자산의 1년차 감가상각비는?",
+    options: ["1,800,000원", "3,600,000원", "4,000,000원", "2,000,000원"],
+    answer: 2,
+    explanation: "정률법 감가상각비 = 장부금액 × 정률 = 10,000,000원 × 0.4 = <b>4,000,000원</b>. 잔존가치를 공제하지 않고 장부금액에 정률을 곱한다."
+  },
+  {
+    subject: "재무회계",
+    text: "외상매출금에 대해 대손충당금을 설정하는 이유와 가장 관련 깊은 회계원칙은?",
+    options: ["실현주의", "수익·비용 대응의 원칙", "보수주의", "역진성의 원칙"],
+    answer: 1,
+    explanation: "대손충당금 설정은 당기의 매출(수익)에 대응하는 대손상각비(비용)를 같은 기간에 인식하는 <b>수익·비용 대응의 원칙</b>에 따른 것이다."
+  },
+  {
+    subject: "재무회계",
+    text: "사채를 액면금액보다 낮게 발행한 경우, 발행차금은 사채 발행일부터 상환일까지 어떻게 회계처리하는가?",
+    options: ["매기 균등액을 이자비용에 가산한다", "발행 즉시 전액 비용 처리한다", "매기 균등액을 이자수익에 가산한다", "상환일에 일시에 비용 처리한다"],
+    answer: 0,
+    explanation: "사채할인발행차금은 <b>유효이자율법 또는 정액법으로 상각</b>하여 매기 이자비용에 가산한다. 상환일에 일시 처리하지 않는다."
+  },
+  {
+    subject: "원가관리회계",
+    text: "개별원가계산에서 제조간접비의 실제 발생액과 예정배부액의 차이를 배부하는 기준으로 가장 적절한 것은?",
+    options: ["각 제품의 판매가격 비율", "각 제품에 배부된 제조간접비 예정배부액 비율", "각 제품의 직접재료비 비율", "각 제품의 생산량 비율"],
+    answer: 1,
+    explanation: "제조간접비 배부차이는 일반적으로 <b>각 제품에 배부된 제조간접비 예정배부액 비율</b>을 기준으로 배부한다."
+  },
+  {
+    subject: "원가관리회계",
+    text: "종합원가계산에서 기초재공품이 없는 경우, 완성품환산량(가공비 기준)이 완성품 800개, 기말재공품 200개(가공비 완성도 50%)라면 가공비의 완성품환산량은?",
+    options: ["800개", "900개", "1,000개", "850개"],
+    answer: 1,
+    explanation: "완성품환산량 = 완성품 800개 + 기말재공품 200개 × 50% = 800 + 100 = <b>900개</b>."
+  },
+  {
+    subject: "원가관리회계",
+    text: "고정원가 50,000,000원, 단위당 공헌이익 25,000원일 때 손익분기점 판매량은?",
+    options: ["1,000개", "1,500개", "2,000개", "2,500개"],
+    answer: 2,
+    explanation: "손익분기점 판매량 = 고정원가 ÷ 단위당 공헌이익 = 50,000,000원 ÷ 25,000원 = <b>2,000개</b>."
+  },
+  {
+    subject: "원가관리회계",
+    text: "표준원가계산에서 실제직접재료비가 표준직접재료비보다 클 때, 가격차이와 수량차이가 모두 불리한 경우가 아닌 것은?",
+    options: ["가격차이 유리, 수량차이 불리", "가격차이 불리, 수량차이 유리", "가격차이 불리, 수량차이 불리", "가격차이 유리, 수량차이 유리"],
+    answer: 3,
+    explanation: "가격차이와 수량차이 모두 <b>유리</b>하다면 실제원가가 표준원가보다 작은 것이므로 실제직접재료비가 표준보다 크다는 전제와 맞지 않는다."
+  },
+  {
+    subject: "원가관리회계",
+    text: "활동기준원가계산(ABC)의 도입 목적으로 가장 적절한 것은?",
+    options: ["총원가를 줄이기 위해 보조부문비를 배부하지 않는 것", "제조간접비를 활동(Activity)별로 집계하여 원가의 정확성을 높이는 것", "직접재료비만으로 제품원가를 계산하는 것", "재무회계 보고를 단순화하는 것"],
+    answer: 1,
+    explanation: "활동기준원가계산(ABC)은 <b>제조간접비를 활동별로 집계·배부</b>하여 제품원가 계산의 정확성을 높이는 것이 목적이다."
+  },
+  {
+    subject: "세무회계",
+    text: "일반과세자의 부가가치세 과세표준에 포함되지 않는 것은?",
+    options: ["재화의 공급가액", "용역의 공급가액", "매출할인액", "재화의 수입가액"],
+    answer: 2,
+    explanation: "부가가치세 과세표준은 공급가액(매출에누리·환입·할인액 제외)이다. <b>매출할인액</b>은 공급가액에서 제외되어 과세표준에 포함되지 않는다."
+  },
+  {
+    subject: "세무회계",
+    text: "법인세법상 기업회계상 이익과 세무상 과세소득의 차이 중 일시적 차이로 인한 법인세 효과를 회계처리하는 항목은?",
+    options: ["법인세추납액", "이연법인세", "주민세", "농어촌특별세"],
+    answer: 1,
+    explanation: "<b>이연법인세</b>는 일시적 차이(가산할 일시적 차이, 차감할 일시적 차이)로 인해 미래에 납부하거나 절감될 법인세 효과를 인식하는 항목이다."
+  },
+  {
+    subject: "세무회계",
+    text: "부가가치세 일반과세자의 매출세액 계산 시 적용되는 세율은?",
+    options: ["10%", "5%", "15%", "20%"],
+    answer: 0,
+    explanation: "현행 부가가치세 일반과세자의 기본 세율은 <b>10%</b>이다."
+  },
+  {
+    subject: "세무회계",
+    text: "법인세법상 감가상각비를 한도 내에서 계상하지 않은 경우, 그 부족액의 처리 방법은?",
+    options: ["다음 사업연도 이후로 이월하여 손금에 산입할 수 있다", "즉시 소멸되어 다시 계상할 수 없다", "전액 익금에 산입한다", "주주에게 배당한다"],
+    answer: 0,
+    explanation: "법인세법상 감가상각비는 <b>신고조정에 의해 손금에 산입</b>할 수 있으며, 상각 부족액은 이후 사업연도에 이월하여 손금 산입할 수 있다."
+  },
+  {
+    subject: "ERP 회계모듈",
+    text: "ERP 회계모듈에서 전표가 승인·전기(Posting)되면 발생하는 일로 가장 적절한 것은?",
+    options: ["전표를 자유롭게 수정할 수 있다", "원장(Ledger)에 자동으로 반영되어 재무제표에 영향을 미친다", "전표는 자동으로 삭제된다", "결산 작업이 즉시 완료된다"],
+    answer: 1,
+    explanation: "전표의 승인·전기(Posting)가 완료되면 해당 거래가 <b>원장에 반영</b>되어 재무제표 수치에 영향을 미친다. 전기된 전표는 일반적으로 수정이 제한된다."
+  },
+  {
+    subject: "ERP 회계모듈",
+    text: "ERP 회계모듈에서 구매→입고→전표 자동생성 프로세스의 올바른 순서는?",
+    options: [
+      "입고 → 구매발주 → 송장검증 → 대금지급",
+      "구매발주 → 입고 → 송장검증 → 대금지급",
+      "대금지급 → 입고 → 구매발주 → 송장검증",
+      "구매발주 → 대금지급 → 입고 → 송장검증"
+    ],
+    answer: 1,
+    explanation: "구매 프로세스는 일반적으로 <b>구매발주 → 입고(GR) → 송장검증(IR) → 대금지급</b> 순서로 진행된다."
+  },
+  {
+    subject: "ERP 회계모듈",
+    text: "ERP 시스템에서 결산(Closing) 작업에 해당하지 않는 것은?",
+    options: ["미결항목 마감", "외화평가", "수익·비용 계정의 이월", "일일 영업활동 데이터 입력"],
+    answer: 3,
+    explanation: "<b>일일 영업활동 데이터 입력</b>은 일상적인 거래 처리이며 결산 작업이 아니다. 결산은 미결항목 마감, 외화평가, 손익계정 이월 등이 포함된다."
+  },
+  {
+    subject: "ERP 회계모듈",
+    text: "ERP 회계모듈에서 고객(수탁) 채권 관리 시 '연령분석(Aging)'의 주된 목적은?",
+    options: ["재고자산 수량 파악", "채권의 연체 기간별 회수 가능성과 대손 위험 평가", "고정자산 내용연수 산정", "급여 계산"],
+    answer: 1,
+    explanation: "채권 연령분석(Aging)은 <b>채권을 연체 기간별로 분류</b>하여 회수 가능성과 대손 위험을 평가하는 데 사용된다."
+  },
+  {
+    subject: "재무회계",
+    text: "유형자산을 취득하면서 지출한 금액 중 취득원가에 포함되지 않는 것은?",
+    options: ["매입가액", "취득 과정에서 발생한 설치비", "취득 후 발생한 수선비(일상적 수선)", "취득 관련 직접 부대비용"],
+    answer: 2,
+    explanation: "유형자산의 취득원가는 매입가액과 취득에 직접 소요된 부대비용을 포함하지만, <b>취득 후 일상적인 수선비</b>는 당기 비용(수선비)으로 처리한다."
+  },
+  {
+    subject: "재무회계",
+    text: "다음 중 당좌자산에 해당하지 않는 것은?",
+    options: ["현금", "외상매출금", "재고자산(상품)", "단기매매금융자산"],
+    answer: 2,
+    explanation: "<b>재고자산(상품)</b>은 판매 과정을 거쳐 현금화되므로 당좌자산이 아닌 재고자산으로 분류된다. 당좌자산은 현금, 외상매출금, 단기금융상품 등 즉시 현금화 가능한 자산이다."
+  }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+let revealed = new Array(questions.length).fill(false);
+
+const quizContainer = document.getElementById('quizContainer');
+const scoreDisplay = document.getElementById('scoreDisplay');
+const totalDisplay = document.getElementById('totalDisplay');
+totalDisplay.textContent = questions.length;
+
+function renderQuiz() {
+  quizContainer.innerHTML = '';
+  questions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'qcard-' + idx;
+
+    let optionsHTML = '';
+    q.options.forEach((opt, oi) => {
+      let optClass = 'option';
+      if (revealed[idx]) {
+        if (oi === q.answer) optClass += ' correct';
+        else if (userAnswers[idx] === oi) optClass += ' wrong';
+      } else if (userAnswers[idx] === oi) {
+        optClass += ' selected';
+      }
+      optionsHTML += `
+        <div class="${optClass}" onclick="selectOption(${idx}, ${oi})">
+          <span class="label">${String.fromCharCode(65 + oi)}</span>
+          <span>${opt}</span>
+        </div>`;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${idx + 1}</div>
+        <div class="q-subject">${q.subject}</div>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="options">${optionsHTML}</div>
+      <div class="explanation" id="exp-${idx}">
+        <strong>💡 해설:</strong> ${q.explanation}
+      </div>
+    `;
+    quizContainer.appendChild(card);
+  });
+  updateScore();
+}
+
+function selectOption(qIdx, oIdx) {
+  if (revealed[qIdx]) return;
+  userAnswers[qIdx] = oIdx;
+  renderQuiz();
+}
+
+function updateScore() {
+  let correct = 0;
+  questions.forEach((q, idx) => {
+    if (userAnswers[idx] === q.answer) correct++;
+  });
+  scoreDisplay.textContent = correct;
+}
+
+function showAllAnswers() {
+  revealed = questions.map(() => true);
+  questions.forEach((q, idx) => {
+    if (userAnswers[idx] === null) userAnswers[idx] = -1; // 미선택 표시
+  });
+  renderQuiz();
+  questions.forEach((q, idx) => {
+    document.getElementById('exp-' + idx).classList.add('show');
+  });
+  document.getElementById('quizContainer').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetAll() {
+  userAnswers = new Array(questions.length).fill(null);
+  revealed = new Array(questions.length).fill(false);
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 초기 렌더링
+renderQuiz();
+</script>
+</body>
+</html>
