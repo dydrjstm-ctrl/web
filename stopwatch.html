@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스톱워치</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --danger: #f87171;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 20%, #1e293b, var(--bg));
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+      color: var(--text);
+      padding: 20px;
+    }
+
+    .watch {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 48px 40px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .watch h1 {
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .display {
+      font-size: clamp(44px, 12vw, 68px);
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      background: #0b1220;
+      border-radius: 18px;
+      padding: 24px 16px;
+      margin-bottom: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .display .ms {
+      font-size: 0.4em;
+      color: var(--accent);
+      margin-left: 6px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s;
+      color: white;
+      letter-spacing: 0.5px;
+      min-width: 110px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    #startBtn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+    }
+
+    #startBtn:hover {
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.5);
+    }
+
+    #resetBtn {
+      background: #334155;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    #resetBtn:hover {
+      background: #475569;
+    }
+
+    #lapBtn {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    #lapBtn:hover {
+      background: #1e293b;
+    }
+
+    .laps {
+      margin-top: 28px;
+      max-height: 180px;
+      overflow-y: auto;
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+    }
+
+    .lap-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 4px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .lap-item span:first-child {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="watch">
+    <h1>Stopwatch</h1>
+    <div class="display">
+      <span id="time">00:00:00</span><span class="ms" id="ms">.00</span>
+    </div>
+    <div class="controls">
+      <button id="startBtn">시작</button>
+      <button id="lapBtn" disabled>랩</button>
+      <button id="resetBtn">초기화</button>
+    </div>
+    <div class="laps" id="laps"></div>
+  </main>
+
+  <script>
+    const timeEl = document.getElementById('time');
+    const msEl = document.getElementById('ms');
+    const startBtn = document.getElementById('startBtn');
+    const lapBtn = document.getElementById('lapBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const lapsEl = document.getElementById('laps');
+
+    let startTime = 0;
+    let elapsed = 0;
+    let running = false;
+    let timerId = null;
+
+    function formatTime(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      const centis = String(Math.floor((ms % 1000) / 10)).padStart(2, '0');
+      return { main: `${h}:${m}:${s}`, centis };
+    }
+
+    function render() {
+      const { main, centis } = formatTime(elapsed);
+      timeEl.textContent = main;
+      msEl.textContent = '.' + centis;
+    }
+
+    function tick() {
+      elapsed = Date.now() - startTime;
+      render();
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      startTime = Date.now() - elapsed;
+      timerId = setInterval(tick, 10);
+      startBtn.textContent = '일시정지';
+      startBtn.style.background = 'linear-gradient(135deg, #fbbf24, #f97316)';
+      lapBtn.disabled = false;
+    }
+
+    function pause() {
+      if (!running) return;
+      running = false;
+      elapsed = Date.now() - startTime;
+      clearInterval(timerId);
+      timerId = null;
+      startBtn.textContent = '시작';
+      startBtn.style.background = '';
+      lapBtn.disabled = true;
+    }
+
+    function reset() {
+      pause();
+      elapsed = 0;
+      render();
+      lapsEl.innerHTML = '';
+    }
+
+    function lap() {
+      if (!running) return;
+      const { main, centis } = formatTime(elapsed);
+      const item = document.createElement('div');
+      item.className = 'lap-item';
+      const idx = lapsEl.children.length + 1;
+      item.innerHTML = `<span>랩 ${idx}</span><span>${main}.${centis}</span>`;
+      lapsEl.prepend(item);
+    }
+
+    startBtn.addEventListener('click', () => {
+      running ? pause() : start();
+    });
+
+    lapBtn.addEventListener('click', lap);
+    resetBtn.addEventListener('click', reset);
+
+    render();
+  </script>
+</body>
+</html>
