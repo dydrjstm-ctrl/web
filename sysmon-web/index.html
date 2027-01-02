@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>macOS 시스템 모니터</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0f172a; color: #e2e8f0;
+    min-height: 100vh; padding: 32px 16px;
+  }
+  h1 { text-align: center; font-size: 1.6rem; margin-bottom: 8px; }
+  .sub { text-align: center; color: #64748b; font-size: .85rem; margin-bottom: 28px; }
+  .grid {
+    max-width: 900px; margin: 0 auto;
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .card {
+    background: #1e293b; border-radius: 14px; padding: 22px;
+    border: 1px solid #334155; transition: transform .15s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+  .label { font-size: .78rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+  .value { font-size: 2rem; font-weight: 700; color: #38bdf8; }
+  .value.small { font-size: 1.15rem; color: #e2e8f0; font-weight: 600; }
+  .meta { font-size: .8rem; color: #64748b; margin-top: 8px; }
+  .apps { list-style: none; margin-top: 6px; }
+  .apps li { padding: 4px 0; font-size: .9rem; color: #cbd5e1; }
+  .apps li::before { content: "▸ "; color: #38bdf8; }
+  .bar { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; margin-top: 12px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg,#22c55e,#38bdf8); border-radius: 4px; }
+  footer { text-align: center; color: #475569; font-size: .75rem; margin-top: 28px; }
+</style>
+</head>
+<body>
+  <h1>🖥️ macOS 시스템 모니터</h1>
+  <p class="sub">이 페이지는 로컬에서 수집한 스냅샷 정보를 표시합니다</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">CPU 온도</div>
+      <div class="value" id="temp">—</div>
+      <div class="meta" id="tempMeta">osx-cpu-temp</div>
+    </div>
+
+    <div class="card">
+      <div class="label">디스크 사용률</div>
+      <div class="value" id="diskUsed">—</div>
+      <div class="bar"><div id="diskBar" style="width:0%"></div></div>
+      <div class="meta" id="diskMeta">—</div>
+    </div>
+
+    <div class="card">
+      <div class="label">실행 중인 앱</div>
+      <ul class="apps" id="apps"><li>—</li></ul>
+    </div>
+  </div>
+
+  <footer>Updated: <span id="updated">—</span></footer>
+
+  <script>
+    // 스냅샷 데이터 (Python 스크립트가 data.json 생성)
+    async function load() {
+      try {
+        const res = await fetch('data.json', { cache: 'no-store' });
+        const d = await res.json();
+        document.getElementById('temp').textContent = d.cpu_temp;
+        document.getElementById('diskUsed').textContent = d.disk_used_percent + '%';
+        document.getElementById('diskBar').style.width = d.disk_used_percent + '%';
+        document.getElementById('diskMeta').textContent =
+          `남은 용량 ${d.disk_avail} / 전체 ${d.disk_total}`;
+        const ul = document.getElementById('apps');
+        ul.innerHTML = d.apps.map(a => `<li>${a}</li>`).join('');
+        document.getElementById('updated').textContent = d.updated;
+      } catch (e) {
+        document.getElementById('updated').textContent = 'data.json 없음 (collect.py 먼저 실행)';
+      }
+    }
+    load();
+    setInterval(load, 30000);
+  </script>
+</body>
+</html>

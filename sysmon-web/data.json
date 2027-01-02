@@ -1,0 +1,15 @@
+{
+  "cpu_temp": "31.8°C",
+  "disk_total": "233.6 Gi",
+  "disk_avail": "203.8 Gi",
+  "disk_used_percent": 6.1,
+  "apps": [
+    "Finder",
+    "Telegram",
+    "Safari",
+    "Terminal",
+    "Notes",
+    "Google Chrome"
+  ],
+  "updated": "2027-01-02 19:50:05"
+}
